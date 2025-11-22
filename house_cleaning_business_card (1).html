@@ -1,0 +1,328 @@
+<!--
+HouseCleaning_BusinessCard.html
+Single-file business-card website (HTML/CSS/JS).
+How to use:
+1) Save this file as `index.html` in a folder.
+2) Open it directly in your browser (works offline), OR serve it with Python's built-in HTTP server to get `http://localhost` behavior:
+   - Python 3: open a terminal (Command Prompt) in the folder and run:
+       python -m http.server 8000
+     then visit http://localhost:8000 in your browser.
+   - Python 2 (legacy):
+       python -m SimpleHTTPServer 8000
+3) Optional: to run as a tiny Flask app (single-file) paste the flask snippet below into `serve.py` and run `python serve.py`.
+
+Flask snippet (optional):
+
+# serve.py
+# from flask import Flask, send_from_directory
+# app = Flask(__name__, static_folder='.')
+# @app.route('/')
+# def index():
+#     return send_from_directory('.', 'index.html')
+# if __name__ == '__main__':
+#     app.run(debug=True, port=8000)
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BrightSpark Cleaning — Residential & Commercial</title>
+  <meta name="description" content="BrightSpark Cleaning — Reliable house cleaning, move-in/move-out, deep clean, and recurring service. Contact: (555) 123-4567" />
+  <style>
+    :root{
+      --bg: #0f1724; /* deep navy */
+      --card: #0b1220;
+      --accent: #3ddc97; /* mint */
+      --muted: #9aa6b2;
+      --glass: rgba(255,255,255,0.04);
+      --maxw: 1000px;
+      --radius: 18px;
+      --ease: cubic-bezier(.2,.9,.3,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(61,220,151,0.06), transparent),
+                  linear-gradient(180deg, var(--bg), #071025);
+      color: #e6eef3;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+      padding:40px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:26px;
+      padding:24px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px) saturate(120%);
+      display:grid;
+      grid-template-columns: 380px 1fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* Left card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), var(--glass));
+      border-radius:var(--radius);
+      padding:22px;
+      min-height:360px;
+      position:relative;
+      overflow:hidden;
+    }
+    .logo{
+      display:flex;align-items:center;gap:12px;margin-bottom:18px
+    }
+    .logo .mark{
+      width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#2fb78f);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#042018;font-size:22px;box-shadow:0 6px 18px rgba(61,220,151,0.12);
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:6px 0 14px;color:var(--muted);font-size:14px}
+    .meta{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .meta a{color:inherit;text-decoration:none}
+    .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,0.02);border-radius:12px;font-weight:600}
+
+    .services{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+    .service{display:flex;gap:12px;align-items:flex-start;opacity:0;transform:translateY(8px);transition:all .6s var(--ease);}
+    .service.visible{opacity:1;transform:none}
+    .service .icon{width:44px;height:44;border-radius:10px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .service h3{margin:0;font-size:15px}
+    .service small{color:var(--muted);font-size:13px}
+
+    .contact{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;}
+    .contact a{color:var(--accent);font-weight:700;text-decoration:none}
+
+    /* Right content */
+    .content{padding:6px 18px 10px 18px}
+    .hero{
+      display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px;flex-wrap:wrap
+    }
+    .hero-text{flex:1}
+    .hero-text h2{margin:0;font-size:26px}
+    .hero-text p{color:var(--muted);margin-top:6px}
+    .cta{display:inline-flex;gap:10px;margin-top:12px}
+    .btn{padding:10px 16px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent),#26b57f);color:#041e16;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(38,181,127,0.12);transform:translateY(0);transition:transform .18s var(--ease)}
+    .btn:active{transform:translateY(1px)}
+
+    .section{margin-top:16px;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .section h3{margin:0 0 12px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card-lg{padding:14px;border-radius:12px;background:rgba(255,255,255,0.02)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Floating contact button */
+    .float-contact{position:fixed;right:28px;bottom:28px;background:var(--accent);color:#052018;padding:12px 14px;border-radius:999px;font-weight:800;box-shadow:0 14px 40px rgba(38,181,127,0.12);display:flex;gap:10px;align-items:center;cursor:pointer}
+
+    @media (max-width:920px){
+      .wrap{grid-template-columns:1fr; padding:18px}
+      .card{order:2}
+    }
+
+    /* small animations */
+    .fade-in{opacity:0;transform:translateY(14px);transition:all .8s var(--ease)}
+    .fade-in.show{opacity:1;transform:none}
+
+    /* subtle scroll bar */
+    ::-webkit-scrollbar{width:10px;height:10px}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.04);border-radius:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="card" aria-label="Business card">
+      <div class="logo">
+        <div class="mark">BS</div>
+        <div>
+          <h1>BrightSpark Cleaning</h1>
+          <p class="lead">Friendly, dependable cleaning for homes & small businesses.</p>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div class="pill">⭐ 4.9 · Licensed & Insured</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <a class="pill" href="tel:+15551234567">☎ (555) 123-4567</a>
+          <a class="pill" href="mailto:hello@brightsparkclean.com">✉ hello@brightsparkclean.com</a>
+        </div>
+      </div>
+
+      <div class="services" id="services">
+        <div class="service" data-delay="0">
+          <div class="icon">🏠</div>
+          <div>
+            <h3>Standard Home Cleaning</h3>
+            <small>Weekly, bi-weekly or monthly visits — kitchens, bathrooms, living areas.</small>
+          </div>
+        </div>
+        <div class="service" data-delay="80">
+          <div class="icon">🧽</div>
+          <div>
+            <h3>Deep Cleaning</h3>
+            <small>Intensive clean: baseboards, inside appliances, grout, and more.</small>
+          </div>
+        </div>
+        <div class="service" data-delay="160">
+          <div class="icon">📦</div>
+          <div>
+            <h3>Move-in / Move-out</h3>
+            <small>Thorough turnaround cleaning for landlords, rentals & buyers.</small>
+          </div>
+        </div>
+        <div class="service" data-delay="240">
+          <div class="icon">🧴</div>
+          <div>
+            <h3>Green Cleaning</h3>
+            <small>Non-toxic supplies on request — safe for kids & pets.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div>
+          <div style="font-weight:700">Request a free quote</div>
+          <div style="font-size:13px;color:var(--muted)">Text or call during business hours</div>
+        </div>
+        <div style="text-align:right">
+          <a href="tel:+15551234567">(555) 123-4567</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="hero">
+        <div class="hero-text">
+          <h2>We make homes shine ✨</h2>
+          <p class="lead">Reliable local cleaners — insured staff, satisfaction guarantee. Serving Rockledge, FL & nearby.</p>
+          <div class="cta">
+            <a class="btn" href="#contact">Get a Quote</a>
+            <button class="btn" id="scroll-services">Our Services</button>
+          </div>
+        </div>
+        <div style="min-width:160px;text-align:right">
+          <div style="font-size:13px;color:var(--muted)">Openings this week</div>
+          <div style="font-size:20px;font-weight:800;margin-top:6px">3 slots</div>
+        </div>
+      </div>
+
+      <section class="section fade-in" id="about">
+        <h3>About BrightSpark</h3>
+        <p style="color:var(--muted)">Family-owned since 2016. We value punctuality, honesty, and a great clean. All cleaners are background-checked and trained.</p>
+      </section>
+
+      <section class="section" id="detailed-services">
+        <h3>Services & Pricing (example)</h3>
+        <div class="grid">
+          <div class="card-lg">
+            <h4>Standard Clean</h4>
+            <p style="margin:6px 0;color:var(--muted)">Starting at $90 — includes dusting, vacuuming, bathroom & kitchen wipe-down.</p>
+          </div>
+          <div class="card-lg">
+            <h4>Deep Clean</h4>
+            <p style="margin:6px 0;color:var(--muted)">Starting at $160 — includes inside appliances, baseboards, and detailed scrubbing.</p>
+          </div>
+          <div class="card-lg">
+            <h4>Move In / Out</h4>
+            <p style="margin:6px 0;color:var(--muted)">Custom pricing — send photos for an accurate quote.</p>
+          </div>
+          <div class="card-lg">
+            <h4>Recurring Discounts</h4>
+            <p style="margin:6px 0;color:var(--muted)">Save 10% on weekly plans; 5% on bi-weekly.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <h3>Contact</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <div style="min-width:220px">
+            <strong>Phone</strong>
+            <div style="color:var(--muted);margin-top:6px"><a href="tel:+15551234567">(555) 123-4567</a></div>
+          </div>
+          <div style="min-width:220px">
+            <strong>Email</strong>
+            <div style="color:var(--muted);margin-top:6px"><a href="mailto:hello@brightsparkclean.com">hello@brightsparkclean.com</a></div>
+          </div>
+          <div style="flex:1;min-width:240px">
+            <strong>Address</strong>
+            <div style="color:var(--muted);margin-top:6px">Rockledge, Florida (service area)</div>
+          </div>
+        </div>
+
+        <form style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" action="mailto:hello@brightsparkclean.com" method="post" enctype="text/plain">
+          <input name="name" placeholder="Your name" style="flex:1;min-width:160px;padding:10px;border-radius:10px;border:0;background:rgba(255,255,255,0.02);color:inherit" required>
+          <input type="email" name="email" placeholder="Email" style="width:240px;padding:10px;border-radius:10px;border:0;background:rgba(255,255,255,0.02);color:inherit" required>
+          <input name="phone" placeholder="Phone (optional)" style="width:160px;padding:10px;border-radius:10px;border:0;background:rgba(255,255,255,0.02);color:inherit">
+          <textarea name="message" placeholder="Message / address / best time" style="width:100%;padding:12px;border-radius:10px;border:0;background:rgba(255,255,255,0.02);color:inherit" rows="4"></textarea>
+          <div style="width:100%;display:flex;justify-content:flex-end">
+            <button class="btn" type="submit">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <footer>
+        © <span id="year"></span> BrightSpark Cleaning · Licensed & Insured
+      </footer>
+    </main>
+  </div>
+
+  <div class="float-contact" onclick="location.href='tel:+15551234567'">Call Now · (555) 123-4567</div>
+
+  <script>
+    // small utilities: set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal animations for services
+    const services = document.querySelectorAll('.service');
+    services.forEach((s, i) => {
+      const delay = parseInt(s.dataset.delay || 0);
+      setTimeout(()=> s.classList.add('visible'), 120 + delay);
+    });
+
+    // Intersection observer for fade-in sections
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+    // Scroll to services button
+    document.getElementById('scroll-services').addEventListener('click', ()=>{
+      document.getElementById('services').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    // Tiny parallax on mouse for the left card
+    const card = document.querySelector('.card');
+    document.addEventListener('mousemove', (e)=>{
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/2;
+      const dx = (e.clientX - cx)/rect.width;
+      const dy = (e.clientY - cy)/rect.height;
+      card.style.transform = `translate3d(${dx*6}px, ${dy*6}px, 0)`;
+    });
+
+    // reduce motion respect
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(mq.matches){
+      document.querySelectorAll('*').forEach(el => el.style.transitionDuration = '0s');
+    }
+  </script>
+</body>
+</html>
